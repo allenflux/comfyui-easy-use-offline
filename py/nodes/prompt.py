@@ -445,12 +445,7 @@ class portraitMaster(io.ComfyNode):
         max_float_value = 1.95
         prompt_path = os.path.join(RESOURCES_DIR, 'portrait_prompt.json')
         if not os.path.exists(prompt_path):
-            response = urlopen('https://raw.githubusercontent.com/yolain/ComfyUI-Easy-Use/main/resources/portrait_prompt.json')
-            temp_prompt = json.loads(response.read())
-            prompt_serialized = json.dumps(temp_prompt, indent=4)
-            with open(prompt_path, "w") as f:
-                f.write(prompt_serialized)
-            del response, temp_prompt
+            raise FileNotFoundError(f'[ComfyUI-Easy-Use] 缺少内置离线资源文件：{prompt_path}（离线模式禁止外网下载）')
         # Load local
         with open(prompt_path, 'r') as f:
             data = json.load(f)

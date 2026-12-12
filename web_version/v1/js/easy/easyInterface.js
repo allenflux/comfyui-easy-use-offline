@@ -149,8 +149,6 @@ try{
     // 判断主题为黑曜石时改变扩展UI
     if(['"custom_obsidian"','"custom_obsidian_dark"'].includes(theme_name)){
         // 字体文件
-        addPreconnect("https://fonts.googleapis.com", true)
-        addCss("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap", false)
         // 添加easy的主题样式
         addCss('css/easy.css')
         // canvas

@@ -73,8 +73,6 @@ registerExtension({
         // When color palette is obsidian or obsidian_dark or milk_white
         if (custom_themes.includes(color_palette)) {
             document.body.classList += ' comfyui-easyuse'
-            addPreconnect("https://fonts.googleapis.com", true)
-            addCss("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap", false)
             switch (color_palette) {
                 case 'obsidian':
                 case 'obsidian_dark':
