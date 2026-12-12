@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Package Name | `comfyui-easy-use-offline` |
-| Version | `1.4.3` |
+| Version | `1.4.4` |
 | PublisherId | `thirdparty` |
 | Upstream Source | `https://github.com/yolain/ComfyUI-Easy-Use` (`unknown`) |
 | Python Files Modified | `12` / `102` |
@@ -21,5 +21,5 @@
 
 ## 本轮复核（2026-12-12）
 
-- Hugging Face 本地模型缺失时提示配置路径、文件、缓存与修复步骤，保留原异常类型。
-- ZIP 候选版本为 `1.4.3`。此候选包尚缺目标镜像生成的节点清单。完整工作流、GPU 和 OOM 验收等待实测。
+- 修复启动阶段可选翻译依赖检查，延迟加载 Lark。模型缺失时报出本地缓存和配置。
+- ZIP 候选版本为 `1.4.4`。此候选包尚缺目标镜像生成的节点清单。完整工作流、GPU 和 OOM 验收等待实测。

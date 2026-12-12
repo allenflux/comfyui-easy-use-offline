@@ -45,14 +45,12 @@ def get_comfyui_revision():
     return comfy_ui_revision
 
 
-import sys
 import importlib.util
 import importlib.metadata
 import comfy.model_management as mm
 import logging
 import gc
 from packaging import version
-from server import PromptServer
 
 LOG = logging.getLogger(__name__)
 
@@ -65,35 +63,22 @@ def is_package_installed(package):
         return False
 
 def install_package(package, v=None, compare=True, compare_version=None):
-    run_install = True
-    if is_package_installed(package):
+    """Validate a dependency that the caller formerly installed at runtime."""
+    required_version = (compare_version or v) if compare else None
+    if is_package_installed(package.replace("-", "_")):
+        if required_version is None:
+            return False
         try:
             installed_version = importlib.metadata.version(package)
-            if v is not None:
-                if compare_version is None:
-                    compare_version = v
-                if not compare or version.parse(installed_version) >= version.parse(compare_version):
-                    run_install = False
-            else:
-                run_install = False
-        except:
-            run_install = False
-
-    if run_install:
-        import subprocess
-        package_command = package + '==' + v if v is not None else package
-        PromptServer.instance.send_sync("easyuse-toast", {'content': f"Installing {package_command}...", 'duration': 5000})
-        result = _om.skip_runtime_pip([sys.executable, '-s', '-m', 'pip', 'install', package_command], capture_output=True, text=True)
-        if result.returncode == 0:
-            PromptServer.instance.send_sync("easyuse-toast", {'content': f"{package} installed successfully", 'type': 'success', 'duration': 5000})
-            print(f"Package {package} installed successfully")
-            return True
-        else:
-            PromptServer.instance.send_sync("easyuse-toast", {'content': f"{package} installed failed", 'type': 'error', 'duration': 5000})
-            print(f"Package {package} installed failed")
+        except importlib.metadata.PackageNotFoundError:
             return False
-    else:
-        return False
+        if version.parse(installed_version) >= version.parse(required_version):
+            return False
+
+    requirement = f"{package}>={required_version}" if required_version else package
+    raise ImportError(
+        f"[ComfyUI-Easy-Use] 缺少兼容依赖 `{requirement}`。请从离线 wheel 仓预装到 ComfyUI 基础镜像。"
+    )
 
 def compare_revision(num):
     global comfy_ui_revision
