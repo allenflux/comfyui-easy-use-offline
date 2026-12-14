@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-16.md)　·　[下一页](ports-18.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `easy wildcardsMatrix`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy wildcardsMatrix"]
-    A["text · STRING<br/>Select to add LoRA · COMBO<br/>Select to add Wildcard · COMBO<br/>offset · INT"] -->|必填| N
-    B["output_limit · INT"] -->|可选| N
-    N -->|输出| Z["populated_text · STRING<br/>total · INT<br/>factors · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy wildcardsMatrix · 接线图](art/node-161.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -50,17 +40,7 @@ flowchart LR
 
 工作流标识 `easy cascadeKSampler`　·　菜单 `EasyUse/Sampler`
 
-```mermaid
-flowchart LR
-    N["EasyCascadeKsampler"]
-    A["pipe · PIPE_LINE<br/>image_output · COMBO<br/>link_id · INT<br/>save_prefix · STRING"] -->|必填| N
-    B["model_c · MODEL"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyCascadeKsampler · 接线图](art/node-162.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -80,17 +60,7 @@ flowchart LR
 
 工作流标识 `easy fullCascadeKSampler`　·　菜单 `EasyUse/Sampler`
 
-```mermaid
-flowchart LR
-    N["EasyCascadeKsampler (Full)"]
-    A["pipe · PIPE_LINE<br/>encode_vae_name · COMBO<br/>decode_vae_name · COMBO<br/>steps · INT<br/>另有 8 项"] -->|必填| N
-    B["image_to_latent_c · IMAGE<br/>latent_c · LATENT<br/>model_c · MODEL"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>model_b · MODEL<br/>latent_b · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyCascadeKsampler (Full) · 接线图](art/node-163.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -121,17 +91,7 @@ flowchart LR
 
 工作流标识 `easy kSampler`　·　菜单 `EasyUse/Sampler`
 
-```mermaid
-flowchart LR
-    N["EasyKSampler"]
-    A["pipe · PIPE_LINE<br/>image_output · COMBO<br/>link_id · INT<br/>save_prefix · STRING"] -->|必填| N
-    B["model · MODEL"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyKSampler · 接线图](art/node-164.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -151,17 +111,7 @@ flowchart LR
 
 工作流标识 `easy kSamplerCustom`　·　菜单 `EasyUse/Sampler`
 
-```mermaid
-flowchart LR
-    N["EasyKSampler (Custom)"]
-    A["pipe · PIPE_LINE<br/>image_output · COMBO<br/>link_id · INT<br/>save_prefix · STRING"] -->|必填| N
-    B["model · MODEL"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>output · LATENT<br/>denoised_output · LATENT<br/>image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyKSampler (Custom) · 接线图](art/node-165.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -183,17 +133,7 @@ flowchart LR
 
 工作流标识 `easy kSamplerDownscaleUnet`　·　菜单 `EasyUse/Sampler`
 
-```mermaid
-flowchart LR
-    N["EasyKsampler (Downscale Unet)"]
-    A["pipe · PIPE_LINE<br/>downscale_mode · COMBO<br/>block_number · INT<br/>downscale_factor · FLOAT<br/>另有 8 项"] -->|必填| N
-    B["model · MODEL"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyKsampler (Downscale Unet) · 接线图](art/node-166.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -221,17 +161,7 @@ flowchart LR
 
 工作流标识 `easy fullkSampler`　·　菜单 `EasyUse/Sampler`
 
-```mermaid
-flowchart LR
-    N["EasyKSampler (Full)"]
-    A["pipe · PIPE_LINE<br/>steps · INT<br/>cfg · FLOAT<br/>sampler_name · COMBO<br/>另有 5 项"] -->|必填| N
-    B["seed · INT<br/>model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>另有 5 项"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>image · IMAGE<br/>model · MODEL<br/>positive · CONDITIONING<br/>另有 5 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyKSampler (Full) · 接线图](art/node-167.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -271,17 +201,7 @@ flowchart LR
 
 工作流标识 `easy kSamplerInpainting`　·　菜单 `EasyUse/Sampler`
 
-```mermaid
-flowchart LR
-    N["EasyKSampler (Inpainting)"]
-    A["pipe · PIPE_LINE<br/>grow_mask_by · INT<br/>image_output · COMBO<br/>link_id · INT<br/>另有 2 项"] -->|必填| N
-    B["model · MODEL<br/>mask · MASK"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>image · IMAGE<br/>vae · VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyKSampler (Inpainting) · 接线图](art/node-168.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -305,17 +225,7 @@ flowchart LR
 
 工作流标识 `easy kSamplerLayerDiffusion`　·　菜单 `EasyUse/Sampler`
 
-```mermaid
-flowchart LR
-    N["EasyKSampler (LayerDiffuse)"]
-    A["pipe · PIPE_LINE<br/>image_output · COMBO<br/>link_id · INT<br/>save_prefix · STRING"] -->|必填| N
-    B["model · MODEL"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>final_image · IMAGE<br/>original_image · IMAGE<br/>alpha · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyKSampler (LayerDiffuse) · 接线图](art/node-169.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -337,17 +247,7 @@ flowchart LR
 
 工作流标识 `easy kSamplerSDTurbo`　·　菜单 `EasyUse/Sampler`
 
-```mermaid
-flowchart LR
-    N["EasyKSampler (SDTurbo)"]
-    A["pipe · PIPE_LINE<br/>image_output · COMBO<br/>link_id · INT<br/>save_prefix · STRING"] -->|必填| N
-    B["model · MODEL"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyKSampler (SDTurbo) · 接线图](art/node-170.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

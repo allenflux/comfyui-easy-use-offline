@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-03.md)　·　[下一页](ports-05.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `easy imageRemBg`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Image Remove Bg"]
-    A["images · IMAGE<br/>rem_mode · COMBO<br/>image_output · COMBO<br/>save_prefix · STRING"] -->|必填| N
-    B["torchscript_jit · BOOLEAN<br/>add_background · COMBO<br/>refine_foreground · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Remove Bg · 接线图](art/node-031.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -53,15 +43,7 @@ flowchart LR
 
 工作流标识 `easy imageScaleDown`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Image Scale Down"]
-    A["images · IMAGE<br/>width · INT<br/>height · INT<br/>crop · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Scale Down · 接线图](art/node-032.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -77,15 +59,7 @@ flowchart LR
 
 工作流标识 `easy imageScaleDownBy`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Image Scale Down By"]
-    A["images · IMAGE<br/>scale_by · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Scale Down By · 接线图](art/node-033.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -99,15 +73,7 @@ flowchart LR
 
 工作流标识 `easy imageScaleDownToSize`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Image Scale Down To Size"]
-    A["images · IMAGE<br/>size · INT<br/>mode · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Scale Down To Size · 接线图](art/node-034.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -122,15 +88,7 @@ flowchart LR
 
 工作流标识 `easy imageToBase64`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Image To Base64"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image To Base64 · 接线图](art/node-035.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -145,15 +103,7 @@ flowchart LR
 
 工作流标识 `easy imageInterrogator`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Image To Prompt"]
-    A["image · IMAGE<br/>mode · COMBO<br/>use_lowvram · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["prompt · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image To Prompt · 接线图](art/node-036.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -168,15 +118,7 @@ flowchart LR
 
 工作流标识 `easy imageConcat`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["imageConcat"]
-    A["image1 · IMAGE<br/>image2 · IMAGE<br/>direction · COMBO<br/>match_image_size · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![imageConcat · 接线图](art/node-037.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -192,15 +134,7 @@ flowchart LR
 
 工作流标识 `easy imageCount`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["ImageCount"]
-    A["images · IMAGE"] -->|必填| N
-    N -->|输出| Z["count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ImageCount · 接线图](art/node-038.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -213,15 +147,7 @@ flowchart LR
 
 工作流标识 `easy imageCropFromMask`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["imageCropFromMask"]
-    A["image · IMAGE<br/>mask · MASK<br/>image_crop_multi · FLOAT<br/>mask_crop_multi · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["crop_image · IMAGE<br/>crop_mask · MASK<br/>bbox · BBOX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![imageCropFromMask · 接线图](art/node-039.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -240,15 +166,7 @@ flowchart LR
 
 工作流标识 `easy imageInsetCrop`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["ImageInsetCrop"]
-    A["image · IMAGE<br/>measurement · COMBO<br/>left · INT<br/>right · INT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ImageInsetCrop · 接线图](art/node-040.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

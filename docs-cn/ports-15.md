@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-14.md)　·　[下一页](ports-16.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `easy preSamplingAdvanced`　·　菜单 `EasyUse/PreSampling`
 
-```mermaid
-flowchart LR
-    N["PreSampling (Advanced)"]
-    A["pipe · PIPE_LINE<br/>steps · INT<br/>cfg · FLOAT<br/>sampler_name · COMBO<br/>另有 6 项"] -->|必填| N
-    B["image_to_latent · IMAGE<br/>latent · LATENT"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PreSampling (Advanced) · 接线图](art/node-141.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -55,17 +45,7 @@ flowchart LR
 
 工作流标识 `easy preSamplingCascade`　·　菜单 `EasyUse/PreSampling`
 
-```mermaid
-flowchart LR
-    N["PreSampling (Cascade)"]
-    A["pipe · PIPE_LINE<br/>encode_vae_name · COMBO<br/>decode_vae_name · COMBO<br/>steps · INT<br/>另有 5 项"] -->|必填| N
-    B["image_to_latent_c · IMAGE<br/>latent_c · LATENT"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PreSampling (Cascade) · 接线图](art/node-142.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -88,17 +68,7 @@ flowchart LR
 
 工作流标识 `easy preSamplingCustom`　·　菜单 `EasyUse/PreSampling`
 
-```mermaid
-flowchart LR
-    N["PreSampling (Custom)"]
-    A["pipe · PIPE_LINE<br/>guider · COMBO<br/>cfg · FLOAT<br/>cfg_negative · FLOAT<br/>另有 14 项"] -->|必填| N
-    B["image_to_latent · IMAGE<br/>latent · LATENT<br/>optional_sampler · SAMPLER<br/>optional_sigmas · SIGMAS"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PreSampling (Custom) · 接线图](art/node-143.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -132,17 +102,7 @@ flowchart LR
 
 工作流标识 `easy preSamplingDynamicCFG`　·　菜单 `EasyUse/PreSampling`
 
-```mermaid
-flowchart LR
-    N["PreSampling (DynamicCFG)"]
-    A["pipe · PIPE_LINE<br/>steps · INT<br/>cfg · FLOAT<br/>cfg_mode · COMBO<br/>另有 5 项"] -->|必填| N
-    B["image_to_latent · IMAGE<br/>latent · LATENT"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PreSampling (DynamicCFG) · 接线图](art/node-144.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -165,17 +125,7 @@ flowchart LR
 
 工作流标识 `easy preSamplingLayerDiffusionADDTL`　·　菜单 `EasyUse/PreSampling`
 
-```mermaid
-flowchart LR
-    N["PreSampling (LayerDiffuse ADDTL)"]
-    A["pipe · PIPE_LINE<br/>foreground_prompt · STRING<br/>background_prompt · STRING<br/>blended_prompt · STRING"] -->|必填| N
-    B["optional_fg_cond · CONDITIONING<br/>optional_bg_cond · CONDITIONING<br/>optional_blended_cond · CONDITIONING"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PreSampling (LayerDiffuse ADDTL) · 接线图](art/node-145.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -194,17 +144,7 @@ flowchart LR
 
 工作流标识 `easy preSamplingLayerDiffusion`　·　菜单 `EasyUse/PreSampling`
 
-```mermaid
-flowchart LR
-    N["PreSampling (LayerDiffuse)"]
-    A["pipe · PIPE_LINE<br/>method · COMBO<br/>weight · FLOAT<br/>steps · INT<br/>另有 5 项"] -->|必填| N
-    B["image · IMAGE<br/>blended_image · IMAGE<br/>mask · MASK"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PreSampling (LayerDiffuse) · 接线图](art/node-146.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -228,17 +168,7 @@ flowchart LR
 
 工作流标识 `easy preSamplingNoiseIn`　·　菜单 `EasyUse/PreSampling`
 
-```mermaid
-flowchart LR
-    N["PreSampling (NoiseIn)"]
-    A["pipe · PIPE_LINE<br/>factor · FLOAT<br/>steps · INT<br/>cfg · FLOAT<br/>另有 4 项"] -->|必填| N
-    B["optional_noise_seed · INT<br/>optional_latent · LATENT"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PreSampling (NoiseIn) · 接线图](art/node-147.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -260,15 +190,7 @@ flowchart LR
 
 工作流标识 `easy preSamplingSdTurbo`　·　菜单 `EasyUse/PreSampling`
 
-```mermaid
-flowchart LR
-    N["PreSampling (SDTurbo)"]
-    A["pipe · PIPE_LINE<br/>steps · INT<br/>cfg · FLOAT<br/>sampler_name · COMBO<br/>另有 10 项"] -->|必填| N
-    N -->|输出| Z["pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PreSampling (SDTurbo) · 接线图](art/node-148.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -294,15 +216,7 @@ flowchart LR
 
 工作流标识 `easy multiAngle`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy multiAngle"]
-    B["multi_angle · EASY_MULTI_ANGLE"] -->|可选| N
-    N -->|输出| Z["prompt · STRING<br/>params · EASY_MULTI_ANGLE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy multiAngle · 接线图](art/node-149.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -316,15 +230,7 @@ flowchart LR
 
 工作流标识 `easy negative`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy negative"]
-    A["negative · STRING"] -->|必填| N
-    N -->|输出| Z["negative · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy negative · 接线图](art/node-150.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

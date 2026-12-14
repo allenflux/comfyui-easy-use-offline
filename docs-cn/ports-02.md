@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `easy ipadapterApplyFaceIDKolors`　·　菜单 `EasyUse/Adapter`
 
-```mermaid
-flowchart LR
-    N["Easy Apply IPAdapter (FaceID Kolors)"]
-    A["model · MODEL<br/>image · IMAGE<br/>preset · COMBO<br/>lora_strength · FLOAT<br/>另有 13 项"] -->|必填| N
-    B["image_negative · IMAGE<br/>attn_mask · MASK<br/>clip_vision · CLIP_VISION<br/>optional_ipadapter · IPADAPTER"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>images · IMAGE<br/>masks · MASK<br/>ipadapter · IPADAPTER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Easy Apply IPAdapter (FaceID Kolors) · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -67,17 +57,7 @@ flowchart LR
 
 工作流标识 `easy ipadapterApplyFromParams`　·　菜单 `EasyUse/Adapter`
 
-```mermaid
-flowchart LR
-    N["Easy Apply IPAdapter (From Params)"]
-    A["model · MODEL<br/>preset · COMBO<br/>ipadapter_params · IPADAPTER_PARAMS<br/>combine_embeds · COMBO<br/>另有 2 项"] -->|必填| N
-    B["optional_ipadapter · IPADAPTER<br/>image_negative · IMAGE"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>ipadapter · IPADAPTER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Easy Apply IPAdapter (From Params) · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -98,17 +78,7 @@ flowchart LR
 
 工作流标识 `easy ipadapterApplyRegional`　·　菜单 `EasyUse/Adapter`
 
-```mermaid
-flowchart LR
-    N["Easy Apply IPAdapter (Regional)"]
-    A["pipe · PIPE_LINE<br/>image · IMAGE<br/>positive · STRING<br/>negative · STRING<br/>另有 5 项"] -->|必填| N
-    B["mask · MASK<br/>optional_ipadapter_params · IPADAPTER_PARAMS"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>ipadapter_params · IPADAPTER_PARAMS<br/>positive · CONDITIONING<br/>negative · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Easy Apply IPAdapter (Regional) · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -134,17 +104,7 @@ flowchart LR
 
 工作流标识 `easy ipadapterStyleComposition`　·　菜单 `EasyUse/Adapter`
 
-```mermaid
-flowchart LR
-    N["Easy Apply IPAdapter (StyleComposition)"]
-    A["model · MODEL<br/>image_style · IMAGE<br/>preset · COMBO<br/>weight_style · FLOAT<br/>另有 7 项"] -->|必填| N
-    B["image_composition · IMAGE<br/>image_negative · IMAGE<br/>attn_mask · MASK<br/>clip_vision · CLIP_VISION<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>ipadapter · IPADAPTER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Easy Apply IPAdapter (StyleComposition) · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -173,17 +133,7 @@ flowchart LR
 
 工作流标识 `easy loraPromptApply`　·　菜单 `EasyUse/Adapter`
 
-```mermaid
-flowchart LR
-    N["Easy Apply LoraPrompt"]
-    A["model · MODEL<br/>clip · CLIP<br/>positive · STRING"] -->|必填| N
-    B["negative · STRING"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP<br/>positive · STRING<br/>negative · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Easy Apply LoraPrompt · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -202,17 +152,7 @@ flowchart LR
 
 工作流标识 `easy loraStackApply`　·　菜单 `EasyUse/Adapter`
 
-```mermaid
-flowchart LR
-    N["Easy Apply LoraStack"]
-    A["lora_stack · LORA_STACK<br/>model · MODEL"] -->|必填| N
-    B["optional_clip · CLIP"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>clip · CLIP"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Easy Apply LoraStack · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -228,17 +168,7 @@ flowchart LR
 
 工作流标识 `easy pulIDApply`　·　菜单 `EasyUse/Adapter`
 
-```mermaid
-flowchart LR
-    N["Easy Apply PuLID"]
-    A["model · MODEL<br/>pulid_file · COMBO<br/>insightface · COMBO<br/>image · IMAGE<br/>另有 4 项"] -->|必填| N
-    B["attn_mask · MASK"] -->|可选| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Easy Apply PuLID · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -259,17 +189,7 @@ flowchart LR
 
 工作流标识 `easy pulIDApplyADV`　·　菜单 `EasyUse/Adapter`
 
-```mermaid
-flowchart LR
-    N["Easy Apply PuLID (Advanced)"]
-    A["model · MODEL<br/>pulid_file · COMBO<br/>insightface · COMBO<br/>image · IMAGE<br/>另有 6 项"] -->|必填| N
-    B["attn_mask · MASK"] -->|可选| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Easy Apply PuLID (Advanced) · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -292,15 +212,7 @@ flowchart LR
 
 工作流标识 `easy styleAlignedBatchAlign`　·　菜单 `EasyUse/Adapter`
 
-```mermaid
-flowchart LR
-    N["Easy Apply StyleAlign"]
-    A["model · MODEL<br/>share_norm · COMBO<br/>share_attn · COMBO<br/>scale · FLOAT"] -->|必填| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Easy Apply StyleAlign · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -316,17 +228,7 @@ flowchart LR
 
 工作流标识 `easy detailerFix`　·　菜单 `EasyUse/Fix`
 
-```mermaid
-flowchart LR
-    N["DetailerFix"]
-    A["pipe · PIPE_LINE<br/>image_output · COMBO<br/>link_id · INT<br/>save_prefix · STRING"] -->|必填| N
-    B["model · MODEL"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>image · IMAGE<br/>cropped_refined · IMAGE<br/>cropped_enhanced_alpha · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![DetailerFix · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

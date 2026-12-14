@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-07.md)　·　[下一页](ports-09.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `easy comfyLoader`　·　菜单 `EasyUse/Loaders`
 
-```mermaid
-flowchart LR
-    N["EasyLoader (Comfy)"]
-    A["ckpt_name · COMBO<br/>vae_name · COMBO<br/>clip_skip · INT<br/>lora_name · COMBO<br/>另有 8 项"] -->|必填| N
-    B["optional_lora_stack · LORA_STACK<br/>optional_controlnet_stack · CONTROL_NET_STACK"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>model · MODEL<br/>vae · VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyLoader (Comfy) · 接线图](art/node-071.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -59,17 +49,7 @@ flowchart LR
 
 工作流标识 `easy fluxLoader`　·　菜单 `EasyUse/Loaders`
 
-```mermaid
-flowchart LR
-    N["EasyLoader (Flux)"]
-    A["ckpt_name · COMBO<br/>vae_name · COMBO<br/>lora_name · COMBO<br/>lora_model_strength · FLOAT<br/>另有 6 项"] -->|必填| N
-    B["model_override · MODEL<br/>clip_override · CLIP<br/>vae_override · VAE<br/>optional_lora_stack · LORA_STACK<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>model · MODEL<br/>vae · VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyLoader (Flux) · 接线图](art/node-072.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -98,17 +78,7 @@ flowchart LR
 
 工作流标识 `easy fullLoader`　·　菜单 `EasyUse/Loaders`
 
-```mermaid
-flowchart LR
-    N["EasyLoader (Full)"]
-    A["ckpt_name · COMBO<br/>config_name · COMBO<br/>vae_name · COMBO<br/>clip_skip · INT<br/>另有 13 项"] -->|必填| N
-    B["model_override · MODEL<br/>clip_override · CLIP<br/>vae_override · VAE<br/>optional_lora_stack · LORA_STACK<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>model · MODEL<br/>vae · VAE<br/>clip · CLIP<br/>另有 3 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyLoader (Full) · 接线图](art/node-073.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -149,17 +119,7 @@ flowchart LR
 
 工作流标识 `easy hunyuanDiTLoader`　·　菜单 `EasyUse/Loaders`
 
-```mermaid
-flowchart LR
-    N["EasyLoader (HunyuanDiT)"]
-    A["ckpt_name · COMBO<br/>vae_name · COMBO<br/>lora_name · COMBO<br/>lora_model_strength · FLOAT<br/>另有 7 项"] -->|必填| N
-    B["optional_lora_stack · LORA_STACK<br/>optional_controlnet_stack · CONTROL_NET_STACK"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>model · MODEL<br/>vae · VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyLoader (HunyuanDiT) · 接线图](art/node-074.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -186,17 +146,7 @@ flowchart LR
 
 工作流标识 `easy kolorsLoader`　·　菜单 `EasyUse/Loaders`
 
-```mermaid
-flowchart LR
-    N["EasyLoader (Kolors)"]
-    A["unet_name · COMBO<br/>vae_name · COMBO<br/>chatglm3_name · COMBO<br/>lora_name · COMBO<br/>另有 8 项"] -->|必填| N
-    B["model_override · MODEL<br/>vae_override · VAE<br/>optional_lora_stack · LORA_STACK<br/>auto_clean_gpu · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>model · MODEL<br/>vae · VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyLoader (Kolors) · 接线图](art/node-075.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -226,17 +176,7 @@ flowchart LR
 
 工作流标识 `easy mochiLoader`　·　菜单 `EasyUse/Loaders`
 
-```mermaid
-flowchart LR
-    N["EasyLoader (Mochi)"]
-    A["ckpt_name · COMBO<br/>vae_name · COMBO<br/>positive · STRING<br/>negative · STRING<br/>另有 5 项"] -->|必填| N
-    B["model_override · MODEL<br/>clip_override · CLIP<br/>vae_override · VAE"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>model · MODEL<br/>vae · VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyLoader (Mochi) · 接线图](art/node-076.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -262,17 +202,7 @@ flowchart LR
 
 工作流标识 `easy pixArtLoader`　·　菜单 `EasyUse/Loaders`
 
-```mermaid
-flowchart LR
-    N["EasyLoader (PixArt)"]
-    A["ckpt_name · COMBO<br/>model_name · COMBO<br/>vae_name · COMBO<br/>t5_type · COMBO<br/>另有 13 项"] -->|必填| N
-    B["optional_lora_stack · LORA_STACK"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>model · MODEL<br/>vae · VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyLoader (PixArt) · 接线图](art/node-077.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -304,17 +234,7 @@ flowchart LR
 
 工作流标识 `easy sv3dLoader`　·　菜单 `EasyUse/Loaders`
 
-```mermaid
-flowchart LR
-    N["EasyLoader (SV3D)"]
-    A["ckpt_name · COMBO<br/>vae_name · COMBO<br/>init_image · IMAGE<br/>empty_latent_width · INT<br/>另有 4 项"] -->|必填| N
-    B["scheduler · STRING"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>model · MODEL<br/>interp_log · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyLoader (SV3D) · 接线图](art/node-078.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -337,17 +257,7 @@ flowchart LR
 
 工作流标识 `easy svdLoader`　·　菜单 `EasyUse/Loaders`
 
-```mermaid
-flowchart LR
-    N["EasyLoader (SVD)"]
-    A["ckpt_name · COMBO<br/>vae_name · COMBO<br/>clip_name · COMBO<br/>init_image · IMAGE<br/>另有 7 项"] -->|必填| N
-    B["optional_positive · STRING<br/>optional_negative · STRING"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>model · MODEL<br/>vae · VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyLoader (SVD) · 接线图](art/node-079.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -374,15 +284,7 @@ flowchart LR
 
 工作流标识 `easy zero123Loader`　·　菜单 `EasyUse/Loaders`
 
-```mermaid
-flowchart LR
-    N["EasyLoader (Zero123)"]
-    A["ckpt_name · COMBO<br/>vae_name · COMBO<br/>init_image · IMAGE<br/>empty_latent_width · INT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>model · MODEL<br/>vae · VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyLoader (Zero123) · 接线图](art/node-080.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

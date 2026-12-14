@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-11.md)　·　[下一页](ports-13.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `easy anythingIndexSwitch`　·　菜单 `EasyUse/Logic/Index Switch`
 
-```mermaid
-flowchart LR
-    N["easy anythingIndexSwitch"]
-    A["index · INT"] -->|必填| N
-    B["value0 · *<br/>value1 · *<br/>value2 · *<br/>value3 · *<br/>另有 16 项"] -->|可选| N
-    N -->|输出| Z["value · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy anythingIndexSwitch · 接线图](art/node-111.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -64,17 +54,7 @@ flowchart LR
 
 工作流标识 `easy conditioningIndexSwitch`　·　菜单 `EasyUse/Logic/Index Switch`
 
-```mermaid
-flowchart LR
-    N["easy conditioningIndexSwitch"]
-    A["index · INT"] -->|必填| N
-    B["cond0 · CONDITIONING<br/>cond1 · CONDITIONING<br/>cond2 · CONDITIONING<br/>cond3 · CONDITIONING<br/>另有 16 项"] -->|可选| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy conditioningIndexSwitch · 接线图](art/node-112.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -107,17 +87,7 @@ flowchart LR
 
 工作流标识 `easy imageIndexSwitch`　·　菜单 `EasyUse/Logic/Index Switch`
 
-```mermaid
-flowchart LR
-    N["easy imageIndexSwitch"]
-    A["index · INT"] -->|必填| N
-    B["image0 · IMAGE<br/>image1 · IMAGE<br/>image2 · IMAGE<br/>image3 · IMAGE<br/>另有 16 项"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy imageIndexSwitch · 接线图](art/node-113.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -150,17 +120,7 @@ flowchart LR
 
 工作流标识 `easy textIndexSwitch`　·　菜单 `EasyUse/Logic/Index Switch`
 
-```mermaid
-flowchart LR
-    N["easy textIndexSwitch"]
-    A["index · INT"] -->|必填| N
-    B["text0 · STRING<br/>text1 · STRING<br/>text2 · STRING<br/>text3 · STRING<br/>另有 16 项"] -->|可选| N
-    N -->|输出| Z["text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy textIndexSwitch · 接线图](art/node-114.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -193,15 +153,7 @@ flowchart LR
 
 工作流标识 `easy compare`　·　菜单 `EasyUse/Logic/Math`
 
-```mermaid
-flowchart LR
-    N["easy compare"]
-    B["a · *<br/>b · *<br/>comparison · COMBO"] -->|可选| N
-    N -->|输出| Z["boolean · BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy compare · 接线图](art/node-115.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -216,15 +168,7 @@ flowchart LR
 
 工作流标识 `easy mathFloat`　·　菜单 `EasyUse/Logic/Math`
 
-```mermaid
-flowchart LR
-    N["easy mathFloat"]
-    A["a · FLOAT<br/>b · FLOAT<br/>operation · COMBO"] -->|必填| N
-    N -->|输出| Z["FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy mathFloat · 接线图](art/node-116.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -239,15 +183,7 @@ flowchart LR
 
 工作流标识 `easy mathInt`　·　菜单 `EasyUse/Logic/Math`
 
-```mermaid
-flowchart LR
-    N["easy mathInt"]
-    A["a · INT<br/>b · INT<br/>operation · COMBO"] -->|必填| N
-    N -->|输出| Z["INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy mathInt · 接线图](art/node-117.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -262,15 +198,7 @@ flowchart LR
 
 工作流标识 `easy mathString`　·　菜单 `EasyUse/Logic/Math`
 
-```mermaid
-flowchart LR
-    N["easy mathString"]
-    A["a · STRING<br/>b · STRING<br/>operation · COMBO<br/>case_sensitive · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy mathString · 接线图](art/node-118.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -286,17 +214,7 @@ flowchart LR
 
 工作流标识 `easy simpleMath`　·　菜单 `EasyUse/Logic/Math`
 
-```mermaid
-flowchart LR
-    N["easy simpleMath"]
-    A["value · STRING"] -->|必填| N
-    B["a · *<br/>b · *<br/>c · *"] -->|可选| N
-    N -->|输出| Z["int · INT<br/>float · FLOAT<br/>boolean · BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy simpleMath · 接线图](art/node-119.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -314,17 +232,7 @@ flowchart LR
 
 工作流标识 `easy simpleMathDual`　·　菜单 `EasyUse/Logic/Math`
 
-```mermaid
-flowchart LR
-    N["easy simpleMathDual"]
-    A["value1 · STRING<br/>value2 · STRING"] -->|必填| N
-    B["a · *<br/>b · *<br/>c · *<br/>d · *"] -->|可选| N
-    N -->|输出| Z["int1 · INT<br/>float1 · FLOAT<br/>int2 · INT<br/>float2 · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy simpleMathDual · 接线图](art/node-120.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-12.md)　·　[下一页](ports-14.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `easy imageSwitch`　·　菜单 `EasyUse/Logic/Switch`
 
-```mermaid
-flowchart LR
-    N["easy imageSwitch"]
-    A["image_a · IMAGE<br/>image_b · IMAGE<br/>boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy imageSwitch · 接线图](art/node-121.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,17 +36,7 @@ flowchart LR
 
 工作流标识 `easy textSwitch`　·　菜单 `EasyUse/Logic/Switch`
 
-```mermaid
-flowchart LR
-    N["easy textSwitch"]
-    A["input · INT"] -->|必填| N
-    B["text1 · STRING<br/>text2 · STRING"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy textSwitch · 接线图](art/node-122.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -69,15 +51,7 @@ flowchart LR
 
 工作流标识 `easy boolean`　·　菜单 `EasyUse/Logic/Type`
 
-```mermaid
-flowchart LR
-    N["easy boolean"]
-    A["value · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["boolean · BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy boolean · 接线图](art/node-123.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -90,15 +64,7 @@ flowchart LR
 
 工作流标识 `easy float`　·　菜单 `EasyUse/Logic/Type`
 
-```mermaid
-flowchart LR
-    N["easy float"]
-    A["value · FLOAT"] -->|必填| N
-    N -->|输出| Z["float · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy float · 接线图](art/node-124.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -111,15 +77,7 @@ flowchart LR
 
 工作流标识 `easy int`　·　菜单 `EasyUse/Logic/Type`
 
-```mermaid
-flowchart LR
-    N["easy int"]
-    A["value · INT"] -->|必填| N
-    N -->|输出| Z["int · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy int · 接线图](art/node-125.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -132,15 +90,7 @@ flowchart LR
 
 工作流标识 `easy rangeFloat`　·　菜单 `EasyUse/Logic/Type`
 
-```mermaid
-flowchart LR
-    N["easy rangeFloat"]
-    A["range_mode · COMBO<br/>start · FLOAT<br/>stop · FLOAT<br/>step · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["range · FLOAT<br/>range_sizes · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy rangeFloat · 接线图](art/node-126.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -159,15 +109,7 @@ flowchart LR
 
 工作流标识 `easy rangeInt`　·　菜单 `EasyUse/Logic/Type`
 
-```mermaid
-flowchart LR
-    N["easy rangeInt"]
-    A["range_mode · COMBO<br/>start · INT<br/>stop · INT<br/>step · INT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["range · INT<br/>range_sizes · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy rangeInt · 接线图](art/node-127.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -186,15 +128,7 @@ flowchart LR
 
 工作流标识 `easy string`　·　菜单 `EasyUse/Logic/Type`
 
-```mermaid
-flowchart LR
-    N["easy string"]
-    A["value · STRING"] -->|必填| N
-    N -->|输出| Z["string · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy string · 接线图](art/node-128.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -207,17 +141,7 @@ flowchart LR
 
 工作流标识 `easy whileLoopEnd`　·　菜单 `EasyUse/Logic/While Loop`
 
-```mermaid
-flowchart LR
-    N["While Loop End"]
-    A["flow · FLOW_CONTROL<br/>condition · BOOLEAN"] -->|必填| N
-    B["initial_value0 · *<br/>initial_value1 · *<br/>initial_value2 · *<br/>initial_value3 · *<br/>另有 16 项"] -->|可选| N
-    N -->|输出| Z["value0 · *<br/>value1 · *<br/>value2 · *<br/>value3 · *<br/>另有 16 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![While Loop End · 接线图](art/node-129.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -270,17 +194,7 @@ flowchart LR
 
 工作流标识 `easy whileLoopStart`　·　菜单 `EasyUse/Logic/While Loop`
 
-```mermaid
-flowchart LR
-    N["While Loop Start"]
-    A["condition · BOOLEAN"] -->|必填| N
-    B["initial_value0 · *<br/>initial_value1 · *<br/>initial_value2 · *<br/>initial_value3 · *<br/>另有 16 项"] -->|可选| N
-    N -->|输出| Z["flow · FLOW_CONTROL<br/>value0 · *<br/>value1 · *<br/>value2 · *<br/>另有 17 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![While Loop Start · 接线图](art/node-130.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

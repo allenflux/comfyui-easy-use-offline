@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-05.md)　·　[下一页](ports-07.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `easy imagesSplitImage`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["imagesSplitImage"]
-    A["images · IMAGE"] -->|必填| N
-    N -->|输出| Z["image1 · IMAGE<br/>image2 · IMAGE<br/>image3 · IMAGE<br/>image4 · IMAGE<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![imagesSplitImage · 接线图](art/node-051.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -46,15 +38,7 @@ flowchart LR
 
 工作流标识 `easy imageTilesFromBatch`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["imageTilesFromBatch"]
-    A["tiles · IMAGE<br/>masks · MASK<br/>overlap · OVERLAP<br/>index · INT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>x · INT<br/>y · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![imageTilesFromBatch · 接线图](art/node-052.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -73,17 +57,7 @@ flowchart LR
 
 工作流标识 `easy imageUncropFromBBOX`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["imageUncropFromBBOX"]
-    A["original_image · IMAGE<br/>crop_image · IMAGE<br/>bbox · BBOX<br/>border_blending · FLOAT<br/>另有 1 项"] -->|必填| N
-    B["optional_mask · MASK"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![imageUncropFromBBOX · 接线图](art/node-053.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -101,15 +75,7 @@ flowchart LR
 
 工作流标识 `easy joinImageBatch`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["JoinImageBatch"]
-    A["images · IMAGE<br/>mode · COMBO"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![JoinImageBatch · 接线图](art/node-054.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -123,17 +89,7 @@ flowchart LR
 
 工作流标识 `easy makeImageForICLora`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Make Image For ICLora"]
-    A["image_1 · IMAGE<br/>direction · COMBO<br/>pixels · INT<br/>method · COMBO"] -->|必填| N
-    B["image_2 · IMAGE<br/>mask_1 · MASK<br/>mask_2 · MASK"] -->|可选| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>context_mask · MASK<br/>width · INT<br/>另有 3 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Make Image For ICLora · 接线图](art/node-055.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -158,15 +114,7 @@ flowchart LR
 
 工作流标识 `easy removeLocalImage`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Remove Local Image"]
-    A["any · *<br/>file_name · STRING"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Remove Local Image · 接线图](art/node-056.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -181,15 +129,7 @@ flowchart LR
 
 工作流标识 `easy imageSave`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Save Image (Simple)"]
-    A["images · IMAGE<br/>filename_prefix · STRING<br/>only_preview · BOOLEAN"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Save Image (Simple) · 接线图](art/node-057.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -205,15 +145,7 @@ flowchart LR
 
 工作流标识 `easy loadImageBase64`　·　菜单 `EasyUse/Image/LoadImage`
 
-```mermaid
-flowchart LR
-    N["Load Image (Base64)"]
-    A["base64_data · STRING<br/>image_output · COMBO<br/>save_prefix · STRING"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Image (Base64) · 接线图](art/node-058.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -231,15 +163,7 @@ flowchart LR
 
 工作流标识 `easy applyBrushNet`　·　菜单 `EasyUse/Inpaint`
 
-```mermaid
-flowchart LR
-    N["Easy Apply BrushNet"]
-    A["pipe · PIPE_LINE<br/>image · IMAGE<br/>mask · MASK<br/>brushnet · COMBO<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Easy Apply BrushNet · 接线图](art/node-059.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -259,15 +183,7 @@ flowchart LR
 
 工作流标识 `easy applyFooocusInpaint`　·　菜单 `EasyUse/Inpaint`
 
-```mermaid
-flowchart LR
-    N["Easy Apply Fooocus Inpaint"]
-    A["model · MODEL<br/>latent · LATENT<br/>head · COMBO<br/>patch · COMBO"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Easy Apply Fooocus Inpaint · 接线图](art/node-060.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

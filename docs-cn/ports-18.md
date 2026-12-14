@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-17.md)　·　[下一页](ports-19.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `easy kSamplerTiled`　·　菜单 `EasyUse/Sampler`
 
-```mermaid
-flowchart LR
-    N["EasyKSampler (Tiled Decode)"]
-    A["pipe · PIPE_LINE<br/>tile_size · INT<br/>image_output · COMBO<br/>link_id · INT<br/>另有 1 项"] -->|必填| N
-    B["model · MODEL"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyKSampler (Tiled Decode) · 接线图](art/node-171.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -52,17 +42,7 @@ flowchart LR
 
 工作流标识 `easy unSampler`　·　菜单 `EasyUse/Sampler`
 
-```mermaid
-flowchart LR
-    N["EasyUnSampler"]
-    A["steps · INT<br/>end_at_step · INT<br/>cfg · FLOAT<br/>sampler_name · COMBO<br/>另有 2 项"] -->|必填| N
-    B["pipe · PIPE_LINE<br/>optional_model · MODEL<br/>optional_positive · CONDITIONING<br/>optional_negative · CONDITIONING<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyUnSampler · 接线图](art/node-172.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -86,15 +66,7 @@ flowchart LR
 
 工作流标识 `easy globalSeed`　·　菜单 `EasyUse/Seed`
 
-```mermaid
-flowchart LR
-    N["EasyGlobalSeed"]
-    A["value · INT<br/>mode · BOOLEAN<br/>action · COMBO<br/>last_seed · STRING"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyGlobalSeed · 接线图](art/node-173.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -111,15 +83,7 @@ flowchart LR
 
 工作流标识 `easy seed`　·　菜单 `EasyUse/Seed`
 
-```mermaid
-flowchart LR
-    N["EasySeed"]
-    A["seed · INT"] -->|必填| N
-    N -->|输出| Z["seed · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasySeed · 接线图](art/node-174.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -132,15 +96,7 @@ flowchart LR
 
 工作流标识 `easy seedList`　·　菜单 `EasyUse/Seed`
 
-```mermaid
-flowchart LR
-    N["EasySeedList"]
-    A["min_num · INT<br/>max_num · INT<br/>method · COMBO<br/>total · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["seed · INT<br/>total · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasySeedList · 接线图](art/node-175.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -158,15 +114,7 @@ flowchart LR
 
 工作流标识 `easy humanSegmentation`　·　菜单 `EasyUse/Segmentation`
 
-```mermaid
-flowchart LR
-    N["Human Segmentation"]
-    A["image · IMAGE<br/>method · COMBO<br/>confidence · FLOAT<br/>crop_multi · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>bbox · BBOX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Human Segmentation · 接线图](art/node-176.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -185,15 +133,7 @@ flowchart LR
 
 工作流标识 `easy ckptNames`　·　菜单 `EasyUse/Util`
 
-```mermaid
-flowchart LR
-    N["Ckpt Names"]
-    A["ckpt_name · COMBO"] -->|必填| N
-    N -->|输出| Z["ckpt_name · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Ckpt Names · 接线图](art/node-177.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -206,15 +146,7 @@ flowchart LR
 
 工作流标识 `easy controlnetNames`　·　菜单 `EasyUse/Util`
 
-```mermaid
-flowchart LR
-    N["ControlNet Names"]
-    A["controlnet_name · COMBO"] -->|必填| N
-    N -->|输出| Z["controlnet_name · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ControlNet Names · 接线图](art/node-178.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -227,15 +159,7 @@ flowchart LR
 
 工作流标识 `easy sliderControl`　·　菜单 `EasyUse/Util`
 
-```mermaid
-flowchart LR
-    N["Easy Slider Control"]
-    A["mode · COMBO<br/>model_type · COMBO"] -->|必填| N
-    N -->|输出| Z["layer_weights · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Easy Slider Control · 接线图](art/node-179.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -249,15 +173,7 @@ flowchart LR
 
 工作流标识 `easy loraNames`　·　菜单 `EasyUse/Util`
 
-```mermaid
-flowchart LR
-    N["Lora Names"]
-    A["lora_name · COMBO"] -->|必填| N
-    N -->|输出| Z["lora_name · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Lora Names · 接线图](art/node-180.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

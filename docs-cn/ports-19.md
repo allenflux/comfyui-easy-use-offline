@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-18.md)　·　[下一页](ports-20.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `easy showLoaderSettingsNames`　·　菜单 `EasyUse/Util`
 
-```mermaid
-flowchart LR
-    N["Show Loader Settings Names"]
-    A["pipe · PIPE_LINE"] -->|必填| N
-    N -->|输出| Z["ckpt_name · STRING<br/>vae_name · STRING<br/>lora_name · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Show Loader Settings Names · 接线图](art/node-181.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -46,15 +38,7 @@ flowchart LR
 
 工作流标识 `easy tableEditor`　·　菜单 `EasyUse/Util`
 
-```mermaid
-flowchart LR
-    N["Table Editor"]
-    A["table_data · EASY_TABLE_EDITOR"] -->|必填| N
-    N -->|输出| Z["markdown · STRING<br/>image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Table Editor · 接线图](art/node-182.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,15 +52,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: CFG Scale`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  CFG Scale //EasyUse"]
-    A["batch_count · INT<br/>first_cfg · FLOAT<br/>last_cfg · FLOAT"] -->|必填| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: CFG Scale //EasyUse · 接线图](art/node-183.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -91,17 +67,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: Checkpoint`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  Checkpoint //EasyUse"]
-    A["input_mode · COMBO<br/>ckpt_count · INT<br/>ckpt_name_1 · COMBO<br/>clip_skip_1 · INT<br/>另有 28 项"] -->|必填| N
-    B["optional_lora_stack · LORA_STACK"] -->|可选| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: Checkpoint //EasyUse · 接线图](art/node-184.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -146,17 +112,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: ControlNet`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  Controlnet //EasyUse"]
-    A["control_net_name · COMBO<br/>image · IMAGE<br/>target_parameter · COMBO<br/>batch_count · INT<br/>另有 9 项"] -->|必填| N
-    B["control_net · CONTROL_NET"] -->|可选| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: Controlnet //EasyUse · 接线图](art/node-185.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -182,15 +138,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: Denoise`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  Denoise //EasyUse"]
-    A["batch_count · INT<br/>first_denoise · FLOAT<br/>last_denoise · FLOAT"] -->|必填| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: Denoise //EasyUse · 接线图](art/node-186.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -205,15 +153,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: DiffusionModel`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  Diffusion Model //EasyUse"]
-    A["model_count · INT<br/>model_name_1 · COMBO<br/>clip_name_1 · COMBO<br/>vae_name_1 · COMBO<br/>另有 27 项"] -->|必填| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: Diffusion Model //EasyUse · 接线图](art/node-187.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -256,15 +196,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: FluxGuidance`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  Flux Guidance //EasyUse"]
-    A["batch_count · INT<br/>first_guidance · FLOAT<br/>last_guidance · FLOAT"] -->|必填| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: Flux Guidance //EasyUse · 接线图](art/node-188.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -279,17 +211,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: Lora`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  Lora //EasyUse"]
-    A["input_mode · COMBO<br/>lora_count · INT<br/>model_strength · FLOAT<br/>clip_strength · FLOAT<br/>另有 30 项"] -->|必填| N
-    B["optional_lora_stack · LORA_STACK<br/>display_trigger_word · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: Lora //EasyUse · 接线图](art/node-189.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -337,15 +259,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: ModelMergeBlocks`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  ModelMergeBlocks //EasyUse"]
-    A["ckpt_name_1 · COMBO<br/>ckpt_name_2 · COMBO<br/>vae_use · COMBO<br/>preset · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: ModelMergeBlocks //EasyUse · 接线图](art/node-190.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

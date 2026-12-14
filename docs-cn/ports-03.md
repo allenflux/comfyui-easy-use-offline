@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)　·　[下一页](ports-04.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `easy hiresFix`　·　菜单 `EasyUse/Fix`
 
-```mermaid
-flowchart LR
-    N["HiresFix"]
-    A["model_name · COMBO<br/>rescale_after_model · COMBO<br/>rescale_method · COMBO<br/>rescale · COMBO<br/>另有 8 项"] -->|必填| N
-    B["pipe · PIPE_LINE<br/>image · IMAGE<br/>vae · VAE"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>image · IMAGE<br/>latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![HiresFix · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -62,17 +52,7 @@ flowchart LR
 
 工作流标识 `easy preDetailerFix`　·　菜单 `EasyUse/Fix`
 
-```mermaid
-flowchart LR
-    N["PreDetailerFix"]
-    A["pipe · PIPE_LINE<br/>guide_size · FLOAT<br/>guide_size_for · BOOLEAN<br/>max_size · FLOAT<br/>另有 12 项"] -->|必填| N
-    B["bbox_segm_pipe · PIPE_LINE<br/>sam_pipe · PIPE_LINE<br/>optional_image · IMAGE"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PreDetailerFix · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -103,17 +83,7 @@ flowchart LR
 
 工作流标识 `easy preMaskDetailerFix`　·　菜单 `EasyUse/Fix`
 
-```mermaid
-flowchart LR
-    N["preMaskDetailerFix"]
-    A["pipe · PIPE_LINE<br/>mask · MASK<br/>guide_size · FLOAT<br/>guide_size_for · BOOLEAN<br/>另有 14 项"] -->|必填| N
-    B["optional_image · IMAGE<br/>inpaint_model · BOOLEAN<br/>noise_mask_feather · INT"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![preMaskDetailerFix · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -146,15 +116,7 @@ flowchart LR
 
 工作流标识 `easy samLoaderPipe`　·　菜单 `EasyUse/Fix`
 
-```mermaid
-flowchart LR
-    N["SAMLoader (Pipe)"]
-    A["model_name · COMBO<br/>device_mode · COMBO<br/>sam_detection_hint · COMBO<br/>sam_dilation · INT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["sam_pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAMLoader (Pipe) · 接线图](art/node-024.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -174,15 +136,7 @@ flowchart LR
 
 工作流标识 `easy ultralyticsDetectorPipe`　·　菜单 `EasyUse/Fix`
 
-```mermaid
-flowchart LR
-    N["UltralyticsDetector (Pipe)"]
-    A["model_name · COMBO<br/>bbox_threshold · FLOAT<br/>bbox_dilation · INT<br/>bbox_crop_factor · FLOAT"] -->|必填| N
-    N -->|输出| Z["bbox_segm_pipe · PIPE_LINE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![UltralyticsDetector (Pipe) · 接线图](art/node-025.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -198,15 +152,7 @@ flowchart LR
 
 工作流标识 `easy imageBatchToImageList`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Image Batch To Image List"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Batch To Image List · 接线图](art/node-026.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -219,17 +165,7 @@ flowchart LR
 
 工作流标识 `easy imageChooser`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Image Chooser"]
-    A["mode · COMBO<br/>preview_rescale · FLOAT"] -->|必填| N
-    B["images · IMAGE"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Chooser · 接线图](art/node-027.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -246,15 +182,7 @@ flowchart LR
 
 工作流标识 `easy imageColorMatch`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Image Color Match"]
-    A["image_ref · IMAGE<br/>image_target · IMAGE<br/>method · COMBO<br/>image_output · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Color Match · 接线图](art/node-028.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -273,17 +201,7 @@ flowchart LR
 
 工作流标识 `easy imageDetailTransfer`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Image Detail Transfer"]
-    A["target · IMAGE<br/>source · IMAGE<br/>mode · COMBO<br/>blur_sigma · FLOAT<br/>另有 3 项"] -->|必填| N
-    B["mask · MASK"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Detail Transfer · 接线图](art/node-029.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -305,15 +223,7 @@ flowchart LR
 
 工作流标识 `easy imageListToImageBatch`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["Image List To Image Batch"]
-    A["images · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image List To Image Batch · 接线图](art/node-030.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

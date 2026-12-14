@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-19.md)　·　[下一页](ports-21.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `easy XYInputs: NegativeCond`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  NegCond //EasyUse"]
-    B["negative_1 · CONDITIONING<br/>negative_2 · CONDITIONING<br/>negative_3 · CONDITIONING<br/>negative_4 · CONDITIONING"] -->|可选| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: NegCond //EasyUse · 接线图](art/node-191.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,15 +37,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: NegativeCondList`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  NegCondList //EasyUse"]
-    A["negative · CONDITIONING"] -->|必填| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: NegCondList //EasyUse · 接线图](art/node-192.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,15 +50,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: PositiveCond`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  PosCond //EasyUse"]
-    B["positive_1 · CONDITIONING<br/>positive_2 · CONDITIONING<br/>positive_3 · CONDITIONING<br/>positive_4 · CONDITIONING"] -->|可选| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: PosCond //EasyUse · 接线图](art/node-193.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -90,15 +66,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: PositiveCondList`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  PosCondList //EasyUse"]
-    A["positive · CONDITIONING"] -->|必填| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: PosCondList //EasyUse · 接线图](art/node-194.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -111,15 +79,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: PromptSR`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  PromptSR //EasyUse"]
-    A["target_prompt · COMBO<br/>search_txt · STRING<br/>replace_all_text · BOOLEAN<br/>replace_count · INT<br/>另有 29 项"] -->|必填| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: PromptSR //EasyUse · 接线图](art/node-195.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -164,15 +124,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: Sampler/Scheduler`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  Sampler/Scheduler //EasyUse"]
-    A["target_parameter · COMBO<br/>input_count · INT<br/>sampler_1 · COMBO<br/>scheduler_1 · COMBO<br/>另有 58 项"] -->|必填| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: Sampler/Scheduler //EasyUse · 接线图](art/node-196.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -246,15 +198,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: Seeds++ Batch`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  Seeds++ Batch //EasyUse"]
-    A["batch_count · INT"] -->|必填| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: Seeds++ Batch //EasyUse · 接线图](art/node-197.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -267,15 +211,7 @@ flowchart LR
 
 工作流标识 `easy XYInputs: Steps`　·　菜单 `EasyUse/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Inputs  Steps //EasyUse"]
-    A["target_parameter · COMBO<br/>batch_count · INT<br/>first_step · INT<br/>last_step · INT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["X or Y · X_Y"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Inputs: Steps //EasyUse · 接线图](art/node-198.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -295,15 +231,7 @@ flowchart LR
 
 工作流标识 `easy if`　·　菜单 `EasyUse/🚫 Deprecated`
 
-```mermaid
-flowchart LR
-    N["If ( Deprecated)"]
-    A["any · *<br/>if · *<br/>else · *"] -->|必填| N
-    N -->|输出| Z["端口 · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![If (🚫Deprecated) · 接线图](art/node-199.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -318,15 +246,7 @@ flowchart LR
 
 工作流标识 `easy imageToMask`　·　菜单 `EasyUse/🚫 Deprecated`
 
-```mermaid
-flowchart LR
-    N["ImageToMask ( Deprecated)"]
-    A["image · IMAGE<br/>channel · COMBO"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ImageToMask (🚫Deprecated) · 接线图](art/node-200.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

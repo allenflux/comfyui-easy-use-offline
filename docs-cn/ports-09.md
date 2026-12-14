@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-08.md)　·　[下一页](ports-10.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `easy loraStack`　·　菜单 `EasyUse/Loaders`
 
-```mermaid
-flowchart LR
-    N["EasyLoraStack"]
-    A["toggle · BOOLEAN<br/>mode · COMBO<br/>num_loras · INT"] -->|必填| N
-    B["optional_lora_stack · LORA_STACK<br/>lora_1_name · COMBO<br/>lora_1_strength · FLOAT<br/>lora_1_model_strength · FLOAT<br/>另有 37 项"] -->|可选| N
-    N -->|输出| Z["lora_stack · LORA_STACK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyLoraStack · 接线图](art/node-081.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -87,17 +77,7 @@ flowchart LR
 
 工作流标识 `easy loraSwitcher`　·　菜单 `EasyUse/Loaders`
 
-```mermaid
-flowchart LR
-    N["EasyLoraSwitcher"]
-    A["toggle · BOOLEAN<br/>select · INT<br/>num_loras · INT<br/>lora_strength · FLOAT"] -->|必填| N
-    B["optional_lora_stack · LORA_STACK<br/>lora_1_name · COMBO<br/>lora_2_name · COMBO<br/>lora_3_name · COMBO<br/>另有 47 项"] -->|可选| N
-    N -->|输出| Z["lora_stack · LORA_STACK<br/>lora_name · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![EasyLoraSwitcher · 接线图](art/node-082.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -165,15 +145,7 @@ flowchart LR
 
 工作流标识 `easy ab`　·　菜单 `EasyUse/Logic`
 
-```mermaid
-flowchart LR
-    N["easy ab"]
-    A["A or B · BOOLEAN<br/>in · *"] -->|必填| N
-    N -->|输出| Z["A · *<br/>B · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy ab · 接线图](art/node-083.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -188,15 +160,7 @@ flowchart LR
 
 工作流标识 `easy anythingInversedSwitch`　·　菜单 `EasyUse/Logic`
 
-```mermaid
-flowchart LR
-    N["easy anythingInversedSwitch"]
-    A["index · INT<br/>in · *"] -->|必填| N
-    N -->|输出| Z["out0 · *<br/>out1 · *<br/>out2 · *<br/>out3 · *<br/>另有 16 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy anythingInversedSwitch · 接线图](art/node-084.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -229,15 +193,7 @@ flowchart LR
 
 工作流标识 `easy batchAnything`　·　菜单 `EasyUse/Logic`
 
-```mermaid
-flowchart LR
-    N["easy batchAnything"]
-    A["any_1 · *<br/>any_2 · *"] -->|必填| N
-    N -->|输出| Z["batch · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy batchAnything · 接线图](art/node-085.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -251,15 +207,7 @@ flowchart LR
 
 工作流标识 `easy blocker`　·　菜单 `EasyUse/Logic`
 
-```mermaid
-flowchart LR
-    N["easy blocker"]
-    A["continue · BOOLEAN<br/>in · *"] -->|必填| N
-    N -->|输出| Z["out · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy blocker · 接线图](art/node-086.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -273,15 +221,7 @@ flowchart LR
 
 工作流标识 `easy cleanGpuUsed`　·　菜单 `EasyUse/Logic`
 
-```mermaid
-flowchart LR
-    N["easy cleanGpuUsed"]
-    A["anything · *"] -->|必填| N
-    N -->|输出| Z["output · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy cleanGpuUsed · 接线图](art/node-087.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -296,15 +236,7 @@ flowchart LR
 
 工作流标识 `easy clearCacheAll`　·　菜单 `EasyUse/Logic`
 
-```mermaid
-flowchart LR
-    N["easy clearCacheAll"]
-    A["anything · *"] -->|必填| N
-    N -->|输出| Z["output · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy clearCacheAll · 接线图](art/node-088.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -319,15 +251,7 @@ flowchart LR
 
 工作流标识 `easy clearCacheKey`　·　菜单 `EasyUse/Logic`
 
-```mermaid
-flowchart LR
-    N["easy clearCacheKey"]
-    A["anything · *<br/>cache_key · STRING"] -->|必填| N
-    N -->|输出| Z["output · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy clearCacheKey · 接线图](art/node-089.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -343,15 +267,7 @@ flowchart LR
 
 工作流标识 `easy convertAnything`　·　菜单 `EasyUse/Logic`
 
-```mermaid
-flowchart LR
-    N["easy convertAnything"]
-    A["*<br/>output_type · COMBO"] -->|必填| N
-    N -->|输出| Z["output · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy convertAnything · 接线图](art/node-090.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

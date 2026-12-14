@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-04.md)　·　[下一页](ports-06.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `easy imagePixelPerfect`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["ImagePixelPerfect"]
-    A["image · IMAGE<br/>resize_mode · COMBO"] -->|必填| N
-    N -->|输出| Z["resolution · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ImagePixelPerfect · 接线图](art/node-041.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,15 +37,7 @@ flowchart LR
 
 工作流标识 `easy imageRatio`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["ImageRatio"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["width_ratio_int · INT<br/>height_ratio_int · INT<br/>width_ratio_float · FLOAT<br/>height_ratio_float · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ImageRatio · 接线图](art/node-042.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -71,15 +55,7 @@ flowchart LR
 
 工作流标识 `easy imageScaleToNormPixels`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["ImageScaleToNormPixels"]
-    A["image · IMAGE<br/>upscale_method · COMBO<br/>scale_by · FLOAT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ImageScaleToNormPixels · 接线图](art/node-043.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -94,15 +70,7 @@ flowchart LR
 
 工作流标识 `easy imagesCountInDirectory`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["imagesCountInDirectory"]
-    A["directory · STRING<br/>start_index · INT<br/>limit · INT"] -->|必填| N
-    N -->|输出| Z["count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![imagesCountInDirectory · 接线图](art/node-044.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -117,15 +85,7 @@ flowchart LR
 
 工作流标识 `easy imageSize`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["ImageSize"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["width_int · INT<br/>height_int · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ImageSize · 接线图](art/node-045.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -141,15 +101,7 @@ flowchart LR
 
 工作流标识 `easy imageSizeByLongerSide`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["ImageSize (LongerSide)"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["resolution · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ImageSize (LongerSide) · 接线图](art/node-046.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -164,15 +116,7 @@ flowchart LR
 
 工作流标识 `easy imageSizeBySide`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["ImageSize (Side)"]
-    A["image · IMAGE<br/>side · COMBO"] -->|必填| N
-    N -->|输出| Z["resolution · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ImageSize (Side) · 接线图](art/node-047.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -188,15 +132,7 @@ flowchart LR
 
 工作流标识 `easy imageSplitGrid`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["imageSplitGrid"]
-    A["images · IMAGE<br/>row · INT<br/>column · INT"] -->|必填| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![imageSplitGrid · 接线图](art/node-048.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -211,15 +147,7 @@ flowchart LR
 
 工作流标识 `easy imageSplitList`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["imageSplitList"]
-    A["images · IMAGE"] -->|必填| N
-    N -->|输出| Z["images · IMAGE<br/>images · IMAGE<br/>images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![imageSplitList · 接线图](art/node-049.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -234,17 +162,7 @@ flowchart LR
 
 工作流标识 `easy imageSplitTiles`　·　菜单 `EasyUse/Image`
 
-```mermaid
-flowchart LR
-    N["imageSplitTiles"]
-    A["image · IMAGE<br/>overlap_ratio · FLOAT<br/>overlap_offset · INT<br/>tiles_rows · INT<br/>另有 1 项"] -->|必填| N
-    B["norm · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["tiles · IMAGE<br/>masks · MASK<br/>overlap · OVERLAP<br/>total · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![imageSplitTiles · 接线图](art/node-050.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

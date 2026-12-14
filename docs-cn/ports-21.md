@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-20.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `easy injectNoiseToLatent`　·　菜单 `EasyUse/🚫 Deprecated`
 
-```mermaid
-flowchart LR
-    N["InjectNoiseToLatent ( Deprecated)"]
-    A["strength · FLOAT<br/>normalize · BOOLEAN<br/>average · BOOLEAN"] -->|必填| N
-    B["pipe_to_noise · PIPE_LINE<br/>image_to_latent · IMAGE<br/>latent · LATENT<br/>noise · LATENT<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![InjectNoiseToLatent (🚫Deprecated) · 接线图](art/node-201.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -53,15 +43,7 @@ flowchart LR
 
 工作流标识 `easy latentCompositeMaskedWithCond`　·　菜单 `EasyUse/🚫 Deprecated`
 
-```mermaid
-flowchart LR
-    N["LatentCompositeMaskedWithCond ( Deprecated)"]
-    A["pipe · PIPE_LINE<br/>text_combine · LIST<br/>source_latent · LATENT<br/>source_mask · MASK<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>latent · LATENT<br/>conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentCompositeMaskedWithCond (🚫Deprecated) · 接线图](art/node-202.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -82,17 +64,7 @@ flowchart LR
 
 工作流标识 `easy latentNoisy`　·　菜单 `EasyUse/🚫 Deprecated`
 
-```mermaid
-flowchart LR
-    N["LatentNoisy ( Deprecated)"]
-    A["sampler_name · COMBO<br/>scheduler · COMBO<br/>steps · INT<br/>start_at_step · INT<br/>另有 3 项"] -->|必填| N
-    B["pipe · PIPE_LINE<br/>optional_model · MODEL<br/>optional_latent · LATENT"] -->|可选| N
-    N -->|输出| Z["pipe · PIPE_LINE<br/>latent · LATENT<br/>sigma · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LatentNoisy (🚫Deprecated) · 接线图](art/node-203.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,15 +88,7 @@ flowchart LR
 
 工作流标识 `easy poseEditor`　·　菜单 `EasyUse/🚫 Deprecated`
 
-```mermaid
-flowchart LR
-    N["PoseEditor ( Deprecated)"]
-    A["image · STRING"] -->|必填| N
-    N --> Z["无数据输出端口"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PoseEditor (🚫Deprecated) · 接线图](art/node-204.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -136,15 +100,7 @@ flowchart LR
 
 工作流标识 `easy saveImageLazy`　·　菜单 `EasyUse/🚫 Deprecated`
 
-```mermaid
-flowchart LR
-    N["SaveImageLazy ( Deprecated)"]
-    A["images · IMAGE<br/>filename_prefix · STRING<br/>save_metadata · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SaveImageLazy (🚫Deprecated) · 接线图](art/node-205.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -159,17 +115,7 @@ flowchart LR
 
 工作流标识 `easy saveTextLazy`　·　菜单 `EasyUse/🚫 Deprecated`
 
-```mermaid
-flowchart LR
-    N["SaveTextLazy ( Deprecated)"]
-    A["text · STRING<br/>output_file_path · STRING<br/>file_name · STRING<br/>file_extension · COMBO<br/>另有 1 项"] -->|必填| N
-    B["image · IMAGE"] -->|可选| N
-    N -->|输出| Z["text · STRING<br/>image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SaveTextLazy (🚫Deprecated) · 接线图](art/node-206.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -190,15 +136,7 @@ flowchart LR
 
 工作流标识 `easy showSpentTime`　·　菜单 `EasyUse/🚫 Deprecated`
 
-```mermaid
-flowchart LR
-    N["Show Spent Time ( Deprecated)"]
-    A["pipe · PIPE_LINE"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Show Spent Time (🚫Deprecated) · 接线图](art/node-207.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -212,15 +150,7 @@ flowchart LR
 
 工作流标识 `easy showAnythingLazy`　·　菜单 `EasyUse/🚫 Deprecated`
 
-```mermaid
-flowchart LR
-    N["ShowAnythingLazy ( Deprecated)"]
-    B["anything · *"] -->|可选| N
-    N -->|输出| Z["output · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ShowAnythingLazy (🚫Deprecated) · 接线图](art/node-208.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -235,17 +165,7 @@ flowchart LR
 
 工作流标识 `easy stableDiffusion3API`　·　菜单 `EasyUse/🚫 Deprecated`
 
-```mermaid
-flowchart LR
-    N["StableDiffusion3API ( Deprecated)"]
-    A["positive · STRING<br/>negative · STRING<br/>model · COMBO<br/>aspect_ratio · COMBO<br/>另有 2 项"] -->|必填| N
-    B["optional_image · IMAGE"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![StableDiffusion3API (🚫Deprecated) · 接线图](art/node-209.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -264,17 +184,7 @@ flowchart LR
 
 工作流标识 `easy loadImagesForLoop`　·　菜单 `image`
 
-```mermaid
-flowchart LR
-    N["Load Images For Loop"]
-    A["directory · STRING"] -->|必填| N
-    B["start_index · INT<br/>limit · INT<br/>initial_value1 · *<br/>initial_value2 · *"] -->|可选| N
-    N -->|输出| Z["flow · FLOW_CONTROL<br/>index · INT<br/>image · IMAGE<br/>mask · MASK<br/>另有 3 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Images For Loop · 接线图](art/node-210.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

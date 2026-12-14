@@ -1,4 +1,4 @@
-# ComfyUI-Easy-Use · 接线图册
+# Easy Use · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-15.md)　·　[下一页](ports-17.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `easy portraitMaster`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy portraitMaster"]
-    A["shot · COMBO<br/>shot_weight · FLOAT<br/>gender · COMBO<br/>age · INT<br/>另有 36 项"] -->|必填| N
-    N -->|输出| Z["positive · STRING<br/>negative · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy portraitMaster · 接线图](art/node-151.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -82,15 +74,7 @@ flowchart LR
 
 工作流标识 `easy positive`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy positive"]
-    A["positive · STRING"] -->|必填| N
-    N -->|输出| Z["positive · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy positive · 接线图](art/node-152.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -103,15 +87,7 @@ flowchart LR
 
 工作流标识 `easy prompt`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy prompt"]
-    A["text · STRING<br/>prefix · COMBO<br/>subject · COMBO<br/>action · COMBO<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["prompt · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy prompt · 接线图](art/node-153.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -131,17 +107,7 @@ flowchart LR
 
 工作流标识 `easy promptAwait`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy promptAwait"]
-    A["now · *<br/>prompt · STRING<br/>toolbar · EASY_PROMPT_AWAIT_BAR"] -->|必填| N
-    B["prev · *"] -->|可选| N
-    N -->|输出| Z["output · *<br/>prompt · STRING<br/>continue · BOOLEAN<br/>seed · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy promptAwait · 接线图](art/node-154.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -160,15 +126,7 @@ flowchart LR
 
 工作流标识 `easy promptConcat`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy promptConcat"]
-    B["prompt1 · STRING<br/>prompt2 · STRING<br/>separator · STRING"] -->|可选| N
-    N -->|输出| Z["prompt · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy promptConcat · 接线图](art/node-155.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -183,15 +141,7 @@ flowchart LR
 
 工作流标识 `easy promptLine`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy promptLine"]
-    A["prompt · STRING<br/>start_index · INT<br/>max_rows · INT<br/>remove_empty_lines · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["STRING<br/>COMBO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy promptLine · 接线图](art/node-156.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -208,17 +158,7 @@ flowchart LR
 
 工作流标识 `easy promptList`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy promptList"]
-    A["prompt_1 · STRING<br/>prompt_2 · STRING<br/>prompt_3 · STRING<br/>prompt_4 · STRING<br/>另有 1 项"] -->|必填| N
-    B["optional_prompt_list · LIST"] -->|可选| N
-    N -->|输出| Z["prompt_list · LIST<br/>prompt_strings · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy promptList · 接线图](art/node-157.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -237,17 +177,7 @@ flowchart LR
 
 工作流标识 `easy promptReplace`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy promptReplace"]
-    A["prompt · STRING"] -->|必填| N
-    B["find1 · STRING<br/>replace1 · STRING<br/>find2 · STRING<br/>replace2 · STRING<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["prompt · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy promptReplace · 接线图](art/node-158.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -266,17 +196,7 @@ flowchart LR
 
 工作流标识 `easy stylesSelector`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy stylesSelector"]
-    A["styles · COMBO"] -->|必填| N
-    B["positive · STRING<br/>negative · STRING<br/>select_styles · EASY_PROMPT_STYLES"] -->|可选| N
-    N -->|输出| Z["positive · STRING<br/>negative · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy stylesSelector · 接线图](art/node-159.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -293,15 +213,7 @@ flowchart LR
 
 工作流标识 `easy wildcards`　·　菜单 `EasyUse/Prompt`
 
-```mermaid
-flowchart LR
-    N["easy wildcards"]
-    A["text · STRING<br/>Select to add LoRA · COMBO<br/>Select to add Wildcard · COMBO<br/>seed · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["text · STRING<br/>populated_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![easy wildcards · 接线图](art/node-160.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
