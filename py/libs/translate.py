@@ -20,15 +20,7 @@ import folder_paths
 
 import comfy.utils
 import torch
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
-
 from .utils import install_package
-try:
-    from lark import Lark, Transformer, v_args
-except:
-    print('install lark...')
-    install_package('lark')
-    from lark import Lark, Transformer, v_args
 
 model_path = os.path.join(folder_paths.models_dir, 'prompt_generator')
 zh_en_model_path = os.path.join(model_path, 'opus-mt-zh-en')
@@ -103,17 +95,19 @@ def has_chinese(text):
             continue
     return has_cn
 
+def _load_translation_model():
+    global zh_en_model, zh_en_tokenizer
+    if zh_en_model is not None:
+        return
+    from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+    from_pretrained = zh_en_model_path if os.path.isdir(zh_en_model_path) else 'Helsinki-NLP/opus-mt-zh-en'
+    model = _om.guarded_hf_call(AutoModelForSeq2SeqLM.from_pretrained, from_pretrained).eval()
+    tokenizer = _om.guarded_hf_call(AutoTokenizer.from_pretrained, from_pretrained, padding=True, truncation=True)
+    zh_en_model, zh_en_tokenizer = model, tokenizer
+
+
 def translate(text):
-    global zh_en_model_path, zh_en_model, zh_en_tokenizer
-
-    if not os.path.exists(zh_en_model_path):
-        zh_en_model_path = 'Helsinki-NLP/opus-mt-zh-en'
-
-    if zh_en_model is None:
-
-        zh_en_model = _om.guarded_hf_call(AutoModelForSeq2SeqLM.from_pretrained, zh_en_model_path).eval()
-        zh_en_tokenizer = _om.guarded_hf_call(AutoTokenizer.from_pretrained, zh_en_model_path, padding=True, truncation=True)
-
+    _load_translation_model()
     zh_en_model.to("cuda" if torch.cuda.is_available() else "cpu")
     with torch.no_grad():
         encoded = zh_en_tokenizer([text], return_tensors="pt")
@@ -121,81 +115,87 @@ def translate(text):
         sequences = zh_en_model.generate(**encoded)
         return zh_en_tokenizer.batch_decode(sequences, skip_special_tokens=True)[0]
 
-@v_args(inline=True)  # Decorator to flatten the tree directly into the function arguments
-class ChinesePromptTranslate(Transformer):
+def _make_prompt_parser():
+    install_package('lark')
+    from lark import Lark, Transformer, v_args
 
-    def sentence(self, *args):
-        return ", ".join(args)
+    @v_args(inline=True)  # Decorator to flatten the tree directly into the function arguments
+    class ChinesePromptTranslate(Transformer):
 
-    def phrase(self, *args):
-        return "".join(args)
+        def sentence(self, *args):
+            return ", ".join(args)
 
-    def emphasis(self, *args):
-        # Reconstruct the emphasis with translated content
-        return "(" + "".join(args) + ")"
+        def phrase(self, *args):
+            return "".join(args)
 
-    def weak_emphasis(self, *args):
-        print('weak_emphasis:', args)
-        return "[" + "".join(args) + "]"
+        def emphasis(self, *args):
+            # Reconstruct the emphasis with translated content
+            return "(" + "".join(args) + ")"
 
-    def embedding(self, *args):
-        print('prompt embedding', args[0])
-        if len(args) == 1:
-            embedding_name = str(args[0])
-            return f"embedding:{embedding_name}"
-        elif len(args) > 1:
-            embedding_name, *numbers = args
+        def weak_emphasis(self, *args):
+            print('weak_emphasis:', args)
+            return "[" + "".join(args) + "]"
 
-            if len(numbers) == 2:
-                return f"embedding:{embedding_name}:{numbers[0]}:{numbers[1]}"
-            elif len(numbers) == 1:
-                return f"embedding:{embedding_name}:{numbers[0]}"
-            else:
+        def embedding(self, *args):
+            print('prompt embedding', args[0])
+            if len(args) == 1:
+                embedding_name = str(args[0])
                 return f"embedding:{embedding_name}"
+            elif len(args) > 1:
+                embedding_name, *numbers = args
 
-    def lora(self, *args):
-        if len(args) == 1:
-            return f"<lora:{args[0]}>"
-        elif len(args) > 1:
-            # print('lora', args)
-            _, loar_name, *numbers = args
-            loar_name = str(loar_name).strip()
-            if len(numbers) == 2:
-                return f"<lora:{loar_name}:{numbers[0]}:{numbers[1]}>"
-            elif len(numbers) == 1:
-                return f"<lora:{loar_name}:{numbers[0]}>"
+                if len(numbers) == 2:
+                    return f"embedding:{embedding_name}:{numbers[0]}:{numbers[1]}"
+                elif len(numbers) == 1:
+                    return f"embedding:{embedding_name}:{numbers[0]}"
+                else:
+                    return f"embedding:{embedding_name}"
+
+        def lora(self, *args):
+            if len(args) == 1:
+                return f"<lora:{args[0]}>"
+            elif len(args) > 1:
+                # print('lora', args)
+                _, loar_name, *numbers = args
+                loar_name = str(loar_name).strip()
+                if len(numbers) == 2:
+                    return f"<lora:{loar_name}:{numbers[0]}:{numbers[1]}>"
+                elif len(numbers) == 1:
+                    return f"<lora:{loar_name}:{numbers[0]}>"
+                else:
+                    return f"<lora:{loar_name}>"
+
+        def weight(self, word, number):
+            translated_word = translate(str(word)).rstrip('.')
+            return f"({translated_word}:{str(number).strip()})"
+
+        def schedule(self, *args):
+            print('prompt schedule', args)
+            data = [str(arg).strip() for arg in args]
+
+            return f"[{':'.join(data)}]"
+
+        def word(self, word):
+            # Translate each word using the dictionary
+            word = str(word)
+            match_cn = re.search(r'@.*?@', word)
+            if re.search(r'__.*?__', word):
+                return word.rstrip('.')
+            elif match_cn:
+                chinese = match_cn.group()
+                before = word.split('@', 1)
+                before = before[0] if len(before) > 0 else ''
+                before = translate(str(before)).rstrip('.') if before else ''
+                after = word.rsplit('@', 1)
+                after = after[len(after)-1] if len(after) > 1 else ''
+                after = translate(after).rstrip('.') if after else ''
+                return before + chinese.replace('@', '').rstrip('.') + after
+            elif detect_language(word) == "cn":
+                return translate(word).rstrip('.')
             else:
-                return f"<lora:{loar_name}>"
+                return word.rstrip('.')
 
-    def weight(self, word, number):
-        translated_word = translate(str(word)).rstrip('.')
-        return f"({translated_word}:{str(number).strip()})"
-
-    def schedule(self, *args):
-        print('prompt schedule', args)
-        data = [str(arg).strip() for arg in args]
-
-        return f"[{':'.join(data)}]"
-
-    def word(self, word):
-        # Translate each word using the dictionary
-        word = str(word)
-        match_cn = re.search(r'@.*?@', word)
-        if re.search(r'__.*?__', word):
-            return word.rstrip('.')
-        elif match_cn:
-            chinese = match_cn.group()
-            before = word.split('@', 1)
-            before = before[0] if len(before) > 0 else ''
-            before = translate(str(before)).rstrip('.') if before else ''
-            after = word.rsplit('@', 1)
-            after = after[len(after)-1] if len(after) > 1 else ''
-            after = translate(after).rstrip('.') if after else ''
-            return before + chinese.replace('@', '').rstrip('.') + after
-        elif detect_language(word) == "cn":
-            return translate(word).rstrip('.')
-        else:
-            return word.rstrip('.')
+    return Lark(grammar, start="start", parser="lalr", transformer=ChinesePromptTranslate())
 
 
 #定义Prompt文法
@@ -215,19 +215,13 @@ NUMBER: /\s*-?\d+(\.\d+)?\s*/
 WORD: /[^,:\(\)\[\]<>]+/
 """
 def zh_to_en(text):
-    global zh_en_model_path, zh_en_model, zh_en_tokenizer
+    parser = _make_prompt_parser()
     # 进度条
     pbar = comfy.utils.ProgressBar(len(text) + 1)
     texts = [correct_prompt_syntax(t) for t in text]
 
     install_package('sentencepiece', '0.2.0')
-
-    if not os.path.exists(zh_en_model_path):
-        zh_en_model_path = 'Helsinki-NLP/opus-mt-zh-en'
-
-    if zh_en_model is None:
-        zh_en_model = _om.guarded_hf_call(AutoModelForSeq2SeqLM.from_pretrained, zh_en_model_path).eval()
-        zh_en_tokenizer = _om.guarded_hf_call(AutoTokenizer.from_pretrained, zh_en_model_path, padding=True, truncation=True)
+    _load_translation_model()
 
     zh_en_model.to("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -238,7 +232,6 @@ def zh_to_en(text):
     for t in texts:
         if t:
             # translated_text =  translated_word = translate(zh_en_tokenizer,zh_en_model,str(t))
-            parser = Lark(grammar, start="start", parser="lalr", transformer=ChinesePromptTranslate())
             # print('t',t)
             result = parser.parse(t).children
             # print('en_result',result)

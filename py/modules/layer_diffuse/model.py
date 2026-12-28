@@ -1,6 +1,6 @@
 import torch.nn as nn
 import torch
-import cv2
+from ...._offline_cv2 import cv2
 import numpy as np
 import comfy.model_management
 

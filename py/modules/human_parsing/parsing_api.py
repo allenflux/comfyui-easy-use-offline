@@ -1,6 +1,6 @@
 import torch
 import numpy as np
-import cv2
+from ...._offline_cv2 import cv2
 import torchvision.transforms as transforms
 from torch.utils.data import DataLoader
 from .simple_extractor_dataset import SimpleFolderDataset

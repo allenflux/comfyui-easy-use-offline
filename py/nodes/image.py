@@ -1824,7 +1824,7 @@ class imageUncropFromBBOX:
 
 
 
-import cv2
+from ..._offline_cv2 import cv2
 import base64
 class loadImageBase64:
   @classmethod

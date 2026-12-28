@@ -42,8 +42,8 @@ class BizyAIRAPI:
         try:
             data = json.dumps(payload).encode("utf-8")
             req = urllib.request.Request(url, data=data, headers=headers, method="POST")
-            with urllib.request.urlopen(req) as response:
-                response_data = response.read().decode("utf-8")
+            from .._safe_net import bounded_urlopen_read
+            response_data = bounded_urlopen_read(req, timeout=30, total_timeout=60, max_bytes=32 * 1024 * 1024).decode("utf-8")
             return response_data
         except urllib.error.URLError as e:
             if "Unauthorized" in str(e):

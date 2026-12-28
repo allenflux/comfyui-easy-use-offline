@@ -13,7 +13,7 @@
 
 import os
 
-import cv2
+from ...._offline_cv2 import cv2
 import numpy as np
 from PIL import Image
 from torch.utils import data

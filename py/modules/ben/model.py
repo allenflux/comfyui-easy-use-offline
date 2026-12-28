@@ -10,7 +10,7 @@ from PIL import Image, ImageOps
 from torchvision import transforms
 import numpy as np
 import random
-import cv2
+from ...._offline_cv2 import cv2
 import os
 import subprocess
 import time

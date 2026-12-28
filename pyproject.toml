@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-easy-use-offline"
 description = "Offline-ready, memory-guarded repackaging of ComfyUI-Easy-Use with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
-version = "1.4.2"
+version = "1.4.9"
 license = { file = "LICENSE" }
 dependencies = []
 
@@ -10,6 +10,6 @@ Repository = "https://github.com/allenflux/comfyui-easy-use-offline"
 Upstream = "https://github.com/yolain/ComfyUI-Easy-Use"
 
 [tool.comfy]
-PublisherId = "thirdparty"
+PublisherId = "allenflux"
 DisplayName = "ComfyUI-Easy-Use (Offline)"
 Icon = ""

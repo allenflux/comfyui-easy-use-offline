@@ -105,6 +105,7 @@ class StabilityAPI:
             headers={"authorization": f"{api_key}", "accept": "application/json"},
             files=files,
             data=data,
+            timeout=(10, 60),
         )
         if response.status_code == 200:
             PromptServer.instance.send_sync('stable-diffusion-api-generate-succeed',{"model":model})
@@ -130,7 +131,7 @@ class StabilityAPI:
         if cache and name in self.user_info:
             return self.user_info[name]
         else:
-            response = requests.get(url, headers={"Authorization": f"Bearer {api_key}"})
+            response = requests.get(url, headers={"Authorization": f"Bearer {api_key}"}, timeout=(10, 30))
             if response.status_code == 200:
                 user_info = response.json()
                 self.user_info[name] = user_info
@@ -145,7 +146,7 @@ class StabilityAPI:
         api_key = self.api_keys[self.api_current]['key']
         response = requests.get(url, headers={
             "Authorization": f"Bearer {api_key}"
-        })
+        }, timeout=(10, 30))
         if response.status_code == 200:
             return response.json()
         else:
@@ -154,13 +155,29 @@ class StabilityAPI:
 
 stableAPI = StabilityAPI()
 
+def _require_stability_admin(request):
+    import hmac
+    token = os.environ.get("EASYUSE_ADMIN_TOKEN", "")
+    if not token:
+        return web.json_response({"error": "Stability API key endpoints require EASYUSE_ADMIN_TOKEN."}, status=403)
+    scheme, _, supplied = request.headers.get("Authorization", "").partition(" ")
+    if scheme.lower() != "bearer" or not hmac.compare_digest(supplied.encode(), token.encode()):
+        return web.json_response({"error": "Unauthorized."}, status=401)
+    return None
+
 @PromptServer.instance.routes.get("/easyuse/stability/api_keys")
 async def get_stability_api_keys(request):
+    err = _require_stability_admin(request)
+    if err is not None:
+        return err
     stableAPI.getAPIKeys()
     return web.json_response({"keys": stableAPI.api_keys, "current": stableAPI.api_current})
 
 @PromptServer.instance.routes.post("/easyuse/stability/set_api_keys")
 async def set_stability_api_keys(request):
+    err = _require_stability_admin(request)
+    if err is not None:
+        return err
     post = await request.post()
     api_keys = post.get("api_keys")
     current = post.get('current')
@@ -180,6 +197,9 @@ async def set_stability_api_keys(request):
 
 @PromptServer.instance.routes.post("/easyuse/stability/set_apikey_default")
 async def set_stability_api_default(request):
+    err = _require_stability_admin(request)
+    if err is not None:
+        return err
     post = await request.post()
     current = post.get("current")
     if current is not None and current < len(stableAPI.api_keys):

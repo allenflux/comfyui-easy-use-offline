@@ -45,14 +45,12 @@ def get_comfyui_revision():
     return comfy_ui_revision
 
 
-import sys
 import importlib.util
 import importlib.metadata
 import comfy.model_management as mm
 import logging
 import gc
 from packaging import version
-from server import PromptServer
 
 LOG = logging.getLogger(__name__)
 
@@ -65,35 +63,22 @@ def is_package_installed(package):
         return False
 
 def install_package(package, v=None, compare=True, compare_version=None):
-    run_install = True
-    if is_package_installed(package):
+    """Validate a dependency that the caller formerly installed at runtime."""
+    required_version = (compare_version or v) if compare else None
+    if is_package_installed(package.replace("-", "_")):
+        if required_version is None:
+            return False
         try:
             installed_version = importlib.metadata.version(package)
-            if v is not None:
-                if compare_version is None:
-                    compare_version = v
-                if not compare or version.parse(installed_version) >= version.parse(compare_version):
-                    run_install = False
-            else:
-                run_install = False
-        except:
-            run_install = False
-
-    if run_install:
-        import subprocess
-        package_command = package + '==' + v if v is not None else package
-        PromptServer.instance.send_sync("easyuse-toast", {'content': f"Installing {package_command}...", 'duration': 5000})
-        result = _om.skip_runtime_pip([sys.executable, '-s', '-m', 'pip', 'install', package_command], capture_output=True, text=True)
-        if result.returncode == 0:
-            PromptServer.instance.send_sync("easyuse-toast", {'content': f"{package} installed successfully", 'type': 'success', 'duration': 5000})
-            print(f"Package {package} installed successfully")
-            return True
-        else:
-            PromptServer.instance.send_sync("easyuse-toast", {'content': f"{package} installed failed", 'type': 'error', 'duration': 5000})
-            print(f"Package {package} installed failed")
+        except importlib.metadata.PackageNotFoundError:
             return False
-    else:
-        return False
+        if version.parse(installed_version) >= version.parse(required_version):
+            return False
+
+    requirement = f"{package}>={required_version}" if required_version else package
+    raise ImportError(
+        f"[ComfyUI-Easy-Use] 缺少兼容依赖 `{requirement}`。请从离线 wheel 仓预装到 ComfyUI 基础镜像。"
+    )
 
 def compare_revision(num):
     global comfy_ui_revision
@@ -222,28 +207,28 @@ def get_local_filepath(url, dirname, local_file_name=None):
     import os
     from server import PromptServer
     from urllib.parse import urlparse
-    from torch.hub import download_url_to_file
+    from ._safe_net import bounded_download_to_file
     global use_mirror
     if not os.path.exists(dirname):
         os.makedirs(dirname)
     if not local_file_name:
         parsed_url = urlparse(url)
         local_file_name = os.path.basename(parsed_url.path)
-    destination = os.path.join(dirname, local_file_name)
+    destination = os.path.join(dirname, os.path.basename(local_file_name))
     if not os.path.exists(destination):
         try:
             if use_mirror:
                 url = url.replace('huggingface.co', 'hf-mirror.com')
             print(f'downloading {url} to {destination}')
             PromptServer.instance.send_sync("easyuse-toast", {'content': f'Downloading model to {destination}, please wait...', 'duration': 10000})
-            download_url_to_file(url, destination)
+            bounded_download_to_file(url, destination, connect_timeout=10, read_timeout=30, total_timeout=600, max_bytes=4 * 1024 * 1024 * 1024, allow_redirects=True, validate_ssrf=True)
         except Exception as e:
             use_mirror = True
             url = url.replace('huggingface.co', 'hf-mirror.com')
             print(f'Unable to download from huggingface, trying mirror: {url}')
             PromptServer.instance.send_sync("easyuse-toast", {'content': f'Unable to connect to huggingface, trying mirror: {url}', 'duration': 10000})
             try:
-                download_url_to_file(url, destination)
+                bounded_download_to_file(url, destination, connect_timeout=10, read_timeout=30, total_timeout=600, max_bytes=4 * 1024 * 1024 * 1024, allow_redirects=True, validate_ssrf=True)
             except Exception as err:
                 error_msg = str(err.args[0]) if err.args else str(err)
                 PromptServer.instance.send_sync("easyuse-toast",

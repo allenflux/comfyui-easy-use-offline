@@ -9,7 +9,7 @@ from __future__ import division
 from __future__ import print_function
 
 import numpy as np
-import cv2
+from ...._offline_cv2 import cv2
 import torch
 
 class BRG2Tensor_transform(object):

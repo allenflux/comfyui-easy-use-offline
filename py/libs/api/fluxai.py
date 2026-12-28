@@ -40,8 +40,10 @@ class FluxAIAPI:
             "prompt": text
         }
 
-        response = requests.post(url, json=json, headers=headers)
-        res = response.json()
+        import json as _json
+        from .._safe_net import bounded_download_bytes
+        _raw = bounded_download_bytes(url, method="POST", json_body=json, headers=headers, connect_timeout=10, read_timeout=30, total_timeout=60, max_bytes=16 * 1024 * 1024, raise_for_status=False)
+        res = _json.loads(_raw.decode("utf-8"))
         if "error" in res:
             return res['error']
         elif "data" in res and "prompt" in res['data']:

@@ -482,6 +482,15 @@ from .logic import saveText, showAnything
 
 class showAnythingLazy(showAnything):
     @classmethod
+    def define_schema(cls):
+        schema = super().define_schema()
+        schema.node_id = 'easy showAnythingLazy'
+        schema.display_name = 'ShowAnythingLazy (🚫Deprecated)'
+        schema.category = cls.CATEGORY
+        schema.is_deprecated = True
+        return schema
+
+    @classmethod
     def INPUT_TYPES(s):
         return {"required": {}, "optional": {"anything": (any_type, {}), },
                 "hidden": {"unique_id": "UNIQUE_ID", "extra_pnginfo": "EXTRA_PNGINFO",
@@ -497,6 +506,15 @@ class showAnythingLazy(showAnything):
     CATEGORY = "EasyUse/🚫 Deprecated"
 
 class saveTextLazy(saveText):
+    @classmethod
+    def define_schema(cls):
+        schema = super().define_schema()
+        schema.node_id = 'easy saveTextLazy'
+        schema.display_name = 'SaveTextLazy (🚫Deprecated)'
+        schema.category = cls.CATEGORY
+        schema.is_deprecated = True
+        return schema
+
 
     RETURN_TYPES = ("STRING", "IMAGE")
     RETURN_NAMES = ("text", 'image',)

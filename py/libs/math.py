@@ -66,11 +66,15 @@ def evaluate_formula(formula: str, a=0, b=0, c=0, d=0):
     list_inputs = {k: v for k, v in {'a': a, 'b': b, 'c': c, 'd': d}.items() if isinstance(v, (list, tuple))}
     scalar_inputs = {k: v for k, v in {'a': a, 'b': b, 'c': c, 'd': d}.items() if not isinstance(v, (list, tuple))}
 
+    from ._safe_eval import safe_eval_expr
+    safe_funcs = {k: v for k, v in safe_dict.items() if callable(v)}
+    safe_consts = {k: v for k, v in safe_dict.items() if not callable(v)}
+
     def _eval_single(vals: dict) -> float:
-        env = dict(safe_dict)
+        env = dict(safe_consts)
         env.update({k: float(v) for k, v in vals.items()})
         try:
-            result = eval(formula, {"__builtins__": {}}, env)
+            result = safe_eval_expr(formula, names=env, functions=safe_funcs, allow_str_methods=False)
             return float(result)
         except Exception as e:
             raise ValueError(f"公式计算错误: {str(e)}")
